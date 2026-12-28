@@ -97,11 +97,18 @@ class FrontendController
             if (!file_exists($template)) return '';
 
             // 1. Assignation des variables à Smarty
+            $playerId = $db->getPlayerId();
+            if ($playerId === '') {
+                return '';
+            }
+
             $view->assign('dm_widget_data', [
                 'module'     => $itemType,
                 'visibility' => $visibility,
+                'player_id'  => $playerId,
                 'items'      => $videos
             ]);
+
 
             // 2. Cache ID distinct entre public et privé
             $cacheId = 'dailymotion_' . $visibility . '_' . $itemType . '_' . $itemId . '_' . $idLang;

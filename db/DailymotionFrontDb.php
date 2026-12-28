@@ -80,4 +80,27 @@ class DailymotionFrontDb extends BaseDb
 
         return $results;
     }
+    public function getPlayerId(): string
+    {
+        $cache = $this->getSqlCache();
+        $qb = new QueryBuilder();
+
+        $qb->select(['player_id_dm'])
+            ->from('mc_dailymotion_config')
+            ->limit(1);
+
+        $cacheKey = $cache->generateKey($qb->getSql(), $qb->getParams(), 'magixdailymotion');
+
+        if (($data = $cache->get($cacheKey)) !== null) {
+            return (string)$data;
+        }
+
+        $row = $this->executeRow($qb);
+        $playerId = trim((string)($row['player_id_dm'] ?? ''));
+
+        $cache->set($cacheKey, $playerId, 86400);
+
+        return $playerId;
+    }
+
 }

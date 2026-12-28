@@ -123,4 +123,15 @@ class DailymotionDb extends BaseDb
         $qb->delete('mc_dailymotion_item')->where('id_dm_item = :id', ['id' => $idVideo]);
         return $this->executeDelete($qb);
     }
+    /**
+     * Met à jour les métadonnées Dailymotion (private_id, miniatures) après encodage.
+     */
+    public function updateVideoMeta(int $idVideo, array $data): bool
+    {
+        $qb = new QueryBuilder();
+        $qb->update('mc_dailymotion_item', $data)
+            ->where('id_dm_item = :id', ['id' => $idVideo]);
+
+        return $this->executeUpdate($qb);
+    }
 }
