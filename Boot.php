@@ -67,10 +67,10 @@ class Boot
         // ==========================================
         // 2. HOOK FRONTEND PRIVÉ (Pour le bloc {if $user_owns_product})
         // ==========================================
-        if (!empty($activeTargets['product'])) {
+        /*if (!empty($activeTargets['product'])) {
             HookManager::register('displayProductPrivateVideos', 'MagixDailymotion', function(array $params) {
                 return FrontendController::renderPrivateVideos($params);
             });
-        }
+        }*/
     }
 }

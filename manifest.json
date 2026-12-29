@@ -16,6 +16,7 @@
   },
   "default_hooks": [
     "displayProductExtraContent",
+    "displayProductPrivateVideos",
     "displayPageBottom",
     "displayNewsBottom"
   ]

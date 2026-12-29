@@ -52,6 +52,10 @@ class FrontendController
             if (empty(self::$targetsCache['news'])) return '';
             return self::processRender($params, 'news', 'id_news', 'public');
         }
+        if ($hookName === 'displayProductPrivateVideos') {
+            if (empty(self::$targetsCache['product'])) return '';
+            return self::processRender($params, 'product', 'id_product', 'private');
+        }
 
         return '';
     }
